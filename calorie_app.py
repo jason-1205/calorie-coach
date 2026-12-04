@@ -73,12 +73,27 @@ def feature_2():
     print(f"{food_kcal:.0f} kcal를 태우려면 약 {minutes}분 운동해야 합니다.")
 
 
-MENU = {"1": feature_1, "2": feature_2}
+def feature_3():
+    print("\n[기능 3] 운동 강도별 시간당 소모 칼로리 비교")
+    gender, age, height, weight = read_profile()
+    low_hr = read_number("저강도 장시간 운동 심박수 bpm (67~128): ", *HEART_RATE)
+    high_hr = read_number("고강도 인터벌 운동 심박수 bpm (67~128): ", *HEART_RATE)
+    results = []
+    for name, hr in [("저강도 장시간", low_hr), ("고강도 인터벌", high_hr)]:
+        kcal = predict_calories(gender, age, height, weight, REFERENCE_MINUTES, hr, 40.2)
+        per_hour = kcal / REFERENCE_MINUTES * 60
+        results.append((name, per_hour))
+        print(f"{name}: 시간당 약 {per_hour:.0f} kcal")
+    best = max(results, key=lambda r: r[1])
+    print(f"시간당 소모량이 더 높은 방식: {best[0]}")
+
+
+MENU = {"1": feature_1, "2": feature_2, "3": feature_3}
 
 
 if __name__ == "__main__":
     print("=== 운동 칼로리 계산기 ===")
-    print("1) 소모 칼로리 예측  2) 목표 칼로리 역산  q) 종료")
+    print("1) 소모 칼로리 예측  2) 목표 칼로리 역산  3) 강도별 비교  q) 종료")
     while True:
         choice = input("\n기능 선택 (1/2/3/q): ").strip().lower()
         if choice == "q":

@@ -61,12 +61,24 @@ def feature_1():
     print(f"예상 소모 칼로리: 약 {kcal:.0f} kcal (분당 약 {kcal / duration:.1f} kcal)")
 
 
-MENU = {"1": feature_1}
+def feature_2():
+    print("\n[기능 2] 목표 칼로리 달성 역산")
+    food_kcal = read_number("먹은 음식 칼로리 kcal (예: 치킨 800): ", 1, 5000)
+    gender, age, height, weight = read_profile()
+    heart_rate = read_number("현재 운동 심박수 bpm (67~128): ", *HEART_RATE)
+    kcal_per_min = predict_calories(gender, age, height, weight,
+                                    REFERENCE_MINUTES, heart_rate, 40.2) / REFERENCE_MINUTES
+    minutes = math.ceil(food_kcal / kcal_per_min)
+    print(f"이 심박수에서 분당 약 {kcal_per_min:.1f} kcal 소모됩니다.")
+    print(f"{food_kcal:.0f} kcal를 태우려면 약 {minutes}분 운동해야 합니다.")
+
+
+MENU = {"1": feature_1, "2": feature_2}
 
 
 if __name__ == "__main__":
     print("=== 운동 칼로리 계산기 ===")
-    print("1) 소모 칼로리 예측  q) 종료")
+    print("1) 소모 칼로리 예측  2) 목표 칼로리 역산  q) 종료")
     while True:
         choice = input("\n기능 선택 (1/2/3/q): ").strip().lower()
         if choice == "q":
